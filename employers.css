@@ -1,0 +1,273 @@
+/* ============================================
+   СТРАНИЦА РАБОТОДАТЕЛЯМ
+   ============================================ */
+
+.employers-page {
+    padding: 40px 0 80px;
+    background-color: #fefcf8;
+}
+
+.employers-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.employers-header h1 {
+    font-size: 36px;
+    font-weight: 600;
+    color: #2c2b26;
+    margin-bottom: 12px;
+}
+
+.employers-header p {
+    font-size: 18px;
+    color: #8A8861;
+}
+
+.employers-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+}
+
+.stat-card {
+    text-align: center;
+    padding: 20px 32px;
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid #e8e6df;
+    min-width: 150px;
+}
+
+.stat-number {
+    font-size: 36px;
+    font-weight: 700;
+    color: #7D2826;
+}
+
+.stat-label {
+    font-size: 14px;
+    color: #8A8861;
+    margin-top: 8px;
+}
+
+.employers-filters {
+    margin-bottom: 32px;
+}
+
+.employers-filters .search-bar {
+    margin-bottom: 24px;
+}
+
+.designers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+}
+
+/* Карточка дизайнера */
+/* Карточка дизайнера */
+.designer-card {
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid #e8e6df;
+    overflow: visible;  /* Меняем на visible, чтобы аватар не обрезался */
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.designer-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* Обложка карточки */
+.designer-cover {
+    height: 100px;
+    background: linear-gradient(135deg, #8A8861, #343724);
+    border-radius: 20px 20px 0 0;
+}
+
+/* Аватар — накладывается на нижнюю часть обложки */
+.designer-avatar {
+    position: absolute;
+    top: 65px;  /* Половина высоты обложки (100px) - половина высоты аватара (35px) = 65px */
+    left: 20px;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 3px solid #ffffff;
+    overflow: hidden;
+    background: #e0ddd0;
+    z-index: 2;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.designer-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Информация о дизайнере — сдвигаем вниз, чтобы не перекрывать аватар */
+.designer-info {
+    padding: 50px 16px 16px 16px;
+    margin-top: 0;
+}
+
+.designer-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #2c2b26;
+    margin-bottom: 4px;
+}
+
+.designer-profession {
+    display: inline-block;
+    background: rgba(125, 40, 38, 0.1);
+    color: #7D2826;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    margin-bottom: 12px;
+}
+
+.designer-bio {
+    font-size: 13px;
+    color: #5a584a;
+    line-height: 1.4;
+    margin-bottom: 12px;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.designer-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.tool-badge {
+    background: #f0efe8;
+    padding: 3px 8px;
+    border-radius: 14px;
+    font-size: 10px;
+    color: #343724;
+}
+
+.designer-stats {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    font-size: 12px;
+    color: #8A8861;
+}
+
+.designer-stats span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.designer-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-contact {
+    flex: 1;
+    background: #343724;
+    border: none;
+    border-radius: 25px;
+    padding: 8px;
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: #FFFDF6;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-contact:hover {
+    background: #1f2116;
+}
+
+.btn-portfolio {
+    flex: 1;
+    background: transparent;
+    border: 1px solid #8A8861;
+    border-radius: 25px;
+    padding: 8px;
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: #343724;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-portfolio:hover {
+    background: #8A8861;
+    color: white;
+}
+
+.modal-large {
+    max-width: 800px;
+    width: 90%;
+}
+
+.portfolio-works {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.portfolio-work-card {
+    border: 1px solid #e8e6df;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.portfolio-work-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.portfolio-work-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+.portfolio-work-card .work-title {
+    padding: 8px;
+    font-size: 12px;
+    text-align: center;
+    color: #2c2b26;
+}
+
+@media (max-width: 768px) {
+    .employers-stats {
+        gap: 16px;
+    }
+    
+    .stat-card {
+        padding: 12px 20px;
+        min-width: 100px;
+    }
+    
+    .stat-number {
+        font-size: 24px;
+    }
+    
+    .designers-grid {
+        grid-template-columns: 1fr;
+    }
+}

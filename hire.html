@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>PortfolioHub — Нанять специалиста</title>
+    <link rel="icon" type="image/png" href="icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+ <!-- ШАПКА -->
+<header class="header">
+    <div class="header-container">
+        <!-- Логотип -->
+        <div class="logo">
+            <a href="index.html">
+                <img src="logo.svg" alt="PortfolioHub" class="logo-img" onerror="this.src='https://placehold.co/150x51/8A8861/FFFDF6?text=PortfolioHub'">
+            </a>
+        </div>
+
+        <!-- Навигация по центру -->
+        <nav class="nav-links">
+            <a href="index.html" class="nav-btn" data-page="works">Работы</a>
+            <a href="vacancies.html" class="nav-btn" data-page="vacancies">Вакансии</a>
+            <a href="hire.html" class="nav-btn" data-page="hire">Нанять</a>
+        </nav>
+
+        <!-- Правая часть -->
+        <div class="header-actions">
+            <a href="add-work.html" class="add-work-btn">+ Добавить работу</a>
+            
+            <div class="user-menu" id="userMenu">
+                <a href="profile.html" class="profile-avatar-link">
+                    <div class="profile-avatar">
+                        <img src="https://ui-avatars.com/api/?background=343724&color=fff&size=35&bold=true&name=User" alt="Profile" id="headerAvatar">
+                    </div>
+                </a>
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="profile.html"><i class="fas fa-user"></i> Профиль</a>
+                    <a href="employers.html"><i class="fas fa-briefcase"></i> Работодателям</a>
+                    <a href="profile.html"><i class="fas fa-cog"></i> Настройки</a>
+                    <hr>
+                    <a href="auth.html" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Выйти</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Скрипт для загрузки аватара в шапку -->
+<script>
+    async function loadHeaderAvatar() {
+        try {
+            if (window.supabaseClient) {
+                const user = await window.supabaseClient.getCurrentUser();
+                if (user) {
+                    const profile = await window.supabaseClient.getProfile(user.id);
+                    if (profile && profile.avatar_url) {
+                        const headerAvatar = document.getElementById('headerAvatar');
+                        if (headerAvatar) {
+                            headerAvatar.src = profile.avatar_url;
+                        }
+                    }
+                }
+            }
+        } catch (error) {
+            console.error('Ошибка загрузки аватара в шапку:', error);
+        }
+    }
+    
+    // Ждём загрузку Supabase и загружаем аватар
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(loadHeaderAvatar, 500);
+        });
+    } else {
+        setTimeout(loadHeaderAvatar, 500);
+    }
+</script>
+
+    <main>
+        <section class="hire-page">
+            <div class="container">
+                <!-- Переключатель между "Создать" и "Мои вакансии" -->
+                <div class="hire-tabs">
+                    <button class="hire-tab active" data-tab="create">➕ Создать вакансию</button>
+                    <button class="hire-tab" data-tab="my">📋 Мои вакансии</button>
+                </div>
+
+                <!-- Блок: Создание вакансии -->
+                <div id="create-tab" class="hire-tab-content active">
+                    <div class="hire-card">
+                        <h2 class="hire-title">Создать вакансию</h2>
+                        
+                        <form id="create-vacancy-form">
+                            <!-- Кто ищет -->
+                            <div class="form-group">
+                                <label for="company-name">Кто ищет</label>
+                                <input type="text" id="company-name" placeholder="Напишите кто ищет...">
+                            </div>
+
+                            <!-- Кого ищут -->
+                            <div class="form-group">
+                                <label for="position">Кого ищите</label>
+                                <input type="text" id="position" placeholder="Напишите кого ищите...">
+                            </div>
+
+                            <!-- Описание работы -->
+                            <div class="form-group">
+                                <label for="description">Описание работы</label>
+                                <textarea id="description" rows="5" placeholder="Напишите описание работы..."></textarea>
+                            </div>
+
+                            <!-- Стоимость работы / зарплата -->
+                            <div class="form-group">
+                                <label for="salary">Стоимость работы / зарплата</label>
+                                <input type="text" id="salary" placeholder="Напишите стоимость работы...">
+                            </div>
+
+                            <!-- Дополнительные поля (необязательные) -->
+                            <div class="form-row">
+                                <div class="form-group half">
+                                    <label for="experience">Опыт (опционально)</label>
+                                    <select id="experience">
+                                        <option value="">Не указано</option>
+                                        <option value="Без опыта">Без опыта</option>
+                                        <option value="от 1 года">от 1 года</option>
+                                        <option value="от 2 лет">от 2 лет</option>
+                                        <option value="от 3 лет">от 3 лет</option>
+                                    </select>
+                                </div>
+                                <div class="form-group half">
+                                    <label for="category">Категория</label>
+                                    <select id="category">
+                                        <option value="all">Все категории</option>
+                                        <option value="ui-ux">UX/UI Design</option>
+                                        <option value="3d">3D Моделирование</option>
+                                        <option value="graphic">Графический дизайн</option>
+                                        <option value="motion">Motion Design</option>
+                                        <option value="ai">AI</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="location">Локация</label>
+                                <input type="text" id="location" placeholder="Например: Москва • Удалённо • Санкт-Петербург">
+                            </div>
+
+                            <button type="submit" class="btn-publish">Опубликовать</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Блок: Мои вакансии (список созданных) -->
+                <div id="my-tab" class="hire-tab-content">
+                    <div class="my-vacancies-header">
+                        <h2 class="hire-title">Мои вакансии</h2>
+                        <span class="vacancies-count" id="vacanciesCount">0 вакансий</span>
+                    </div>
+                    <div class="my-vacancies-list" id="myVacanciesList">
+                        <!-- Список вакансий будет добавлен через JS -->
+                        <div class="empty-state">
+                            <i class="fas fa-briefcase"></i>
+                            <p>У вас пока нет созданных вакансий</p>
+                            <button class="btn-primary" onclick="document.querySelector('.hire-tab[data-tab=\'create\']').click()">➕ Создать первую вакансию</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-client.js"></script>
+    <script src="hire.js"></script>
+</body>
+</html>

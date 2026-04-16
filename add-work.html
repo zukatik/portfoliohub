@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>PortfolioHub — Добавить работу</title>
+    <link rel="icon" type="image/png" href="icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+ <!-- ШАПКА -->
+<header class="header">
+    <div class="header-container">
+        <!-- Логотип -->
+        <div class="logo">
+            <a href="index.html">
+                <img src="logo.svg" alt="PortfolioHub" class="logo-img" onerror="this.src='https://placehold.co/150x51/8A8861/FFFDF6?text=PortfolioHub'">
+            </a>
+        </div>
+
+        <!-- Навигация по центру -->
+        <nav class="nav-links">
+            <a href="index.html" class="nav-btn" data-page="works">Работы</a>
+            <a href="vacancies.html" class="nav-btn" data-page="vacancies">Вакансии</a>
+            <a href="hire.html" class="nav-btn" data-page="hire">Нанять</a>
+        </nav>
+
+        <!-- Правая часть -->
+        <div class="header-actions">
+            <a href="add-work.html" class="add-work-btn">+ Добавить работу</a>
+            
+            <div class="user-menu" id="userMenu">
+                <a href="profile.html" class="profile-avatar-link">
+                    <div class="profile-avatar">
+                        <img src="https://ui-avatars.com/api/?background=343724&color=fff&size=35&bold=true&name=User" alt="Profile" id="headerAvatar">
+                    </div>
+                </a>
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="profile.html"><i class="fas fa-user"></i> Профиль</a>
+                    <a href="employers.html"><i class="fas fa-briefcase"></i> Работодателям</a>
+                    <a href="profile.html"><i class="fas fa-cog"></i> Настройки</a>
+                    <hr>
+                    <a href="auth.html" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Выйти</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Скрипт для загрузки аватара в шапку -->
+<script>
+    async function loadHeaderAvatar() {
+        try {
+            if (window.supabaseClient) {
+                const user = await window.supabaseClient.getCurrentUser();
+                if (user) {
+                    const profile = await window.supabaseClient.getProfile(user.id);
+                    if (profile && profile.avatar_url) {
+                        const headerAvatar = document.getElementById('headerAvatar');
+                        if (headerAvatar) {
+                            headerAvatar.src = profile.avatar_url;
+                        }
+                    }
+                }
+            }
+        } catch (error) {
+            console.error('Ошибка загрузки аватара в шапку:', error);
+        }
+    }
+    
+    // Ждём загрузку Supabase и загружаем аватар
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(loadHeaderAvatar, 500);
+        });
+    } else {
+        setTimeout(loadHeaderAvatar, 500);
+    }
+</script>
+
+    <main>
+        <section class="add-work-page">
+            <div class="container">
+                <div class="add-work-container">
+                    <!-- Заголовок -->
+                    <div class="add-work-header">
+                        <h1 class="add-work-title">Опубликовать работу</h1>
+                        <p class="add-work-subtitle">Поделитесь своим творчеством с сообществом</p>
+                    </div>
+
+                    <!-- Форма добавления работы -->
+                    <form id="addWorkForm" class="add-work-form" enctype="multipart/form-data">
+                        <!-- Основная информация -->
+                        <div class="form-section">
+                            <h2 class="section-title">Основная информация</h2>
+                            
+                            <div class="form-group">
+                                <label for="work-title">Название работы <span class="required">*</span></label>
+                                <input type="text" id="work-title" placeholder="Например: Лендинг для студии дизайна" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="work-description">Описание <span class="required">*</span></label>
+                                <textarea id="work-description" rows="6" placeholder="Расскажите о своей работе: идея, процесс, использованные инструменты, сложности..." required></textarea>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group half">
+                                    <label for="work-category">Категория <span class="required">*</span></label>
+                                    <select id="work-category" required>
+                                        <option value="">Выберите категорию</option>
+                                        <option value="ui-ux">UI/UX Design</option>
+                                        <option value="3d">3D Моделирование</option>
+                                        <option value="graphic">Графический дизайн</option>
+                                        <option value="motion">Motion дизайн</option>
+                                        <option value="ai">AI Арт</option>
+                                    </select>
+                                </div>
+                                <div class="form-group half">
+                                    <label for="work-tools">Инструменты</label>
+                                    <input type="text" id="work-tools" placeholder="Figma, Photoshop, Blender, After Effects...">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="work-tags">Теги</label>
+                                <input type="text" id="work-tags" placeholder="дизайн, ui, ux, мобильное приложение, сайт">
+                                <span class="input-hint">Через запятую, например: ui, ux, веб-дизайн</span>
+                            </div>
+                        </div>
+
+                        <!-- Загрузка изображений -->
+                        <div class="form-section">
+                            <h2 class="section-title">Медиафайлы</h2>
+                            
+                            <div class="form-group">
+                                <label>Обложка работы <span class="required">*</span></label>
+                                <div class="upload-area" id="coverUploadArea">
+                                    <input type="file" id="cover-image" accept="image/*" hidden>
+                                    <div class="upload-content">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <p>Нажмите или перетащите изображение</p>
+                                        <span>PNG, JPG, WEBP до 10 МБ</span>
+                                    </div>
+                                    <div class="upload-preview" id="coverPreview" style="display: none;">
+                                        <img id="coverPreviewImg" src="" alt="Preview">
+                                        <button type="button" class="remove-preview" id="removeCoverBtn"><i class="fas fa-times"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Дополнительные изображения</label>
+                                <div class="upload-area-multi" id="galleryUploadArea">
+                                    <input type="file" id="gallery-images" accept="image/*" multiple hidden>
+                                    <div class="upload-content-multi">
+                                        <i class="fas fa-images"></i>
+                                        <p>Нажмите или перетащите изображения</p>
+                                        <span>Можно выбрать несколько файлов</span>
+                                    </div>
+                                </div>
+                                <div class="gallery-preview" id="galleryPreview"></div>
+                            </div>
+                        </div>
+
+                        <!-- Дополнительные настройки -->
+                        <div class="form-section">
+                            <h2 class="section-title">Дополнительные настройки</h2>
+                            
+                            <div class="form-row">
+                                <div class="form-group half">
+                                    <label for="work-url">Ссылка на проект (опционально)</label>
+                                    <input type="url" id="work-url" placeholder="https://example.com/project">
+                                </div>
+                                <div class="form-group half">
+                                    <label for="work-behance">Ссылка на Behance (опционально)</label>
+                                    <input type="url" id="work-behance" placeholder="https://behance.net/...">
+                                </div>
+                            </div>
+
+                            <div class="form-checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="work-show-downloads"> Показывать количество загрузок
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="work-allow-comments" checked> Разрешить комментарии
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="work-is-private"> Сделать приватным (видно только по ссылке)
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Кнопки действий -->
+                        <div class="form-actions">
+                            <button type="button" class="btn-cancel" id="cancelBtn">Отмена</button>
+                            <button type="submit" class="btn-submit">Опубликовать работу</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-client.js"></script>
+    <script src="add-work.js"></script>
+</body>
+</html>

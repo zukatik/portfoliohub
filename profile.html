@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>PortfolioHub — Профиль пользователя</title>
+    <link rel="icon" type="image/png" href="icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+ <!-- ШАПКА -->
+<header class="header">
+    <div class="header-container">
+        <!-- Логотип -->
+        <div class="logo">
+            <a href="index.html">
+                <img src="logo.svg" alt="PortfolioHub" class="logo-img" onerror="this.src='https://placehold.co/150x51/8A8861/FFFDF6?text=PortfolioHub'">
+            </a>
+        </div>
+
+        <!-- Навигация по центру -->
+        <nav class="nav-links">
+            <a href="index.html" class="nav-btn" data-page="works">Работы</a>
+            <a href="vacancies.html" class="nav-btn" data-page="vacancies">Вакансии</a>
+            <a href="hire.html" class="nav-btn" data-page="hire">Нанять</a>
+        </nav>
+
+        <!-- Правая часть -->
+        <div class="header-actions">
+            <a href="add-work.html" class="add-work-btn">+ Добавить работу</a>
+            
+            <div class="user-menu" id="userMenu">
+                <a href="profile.html" class="profile-avatar-link">
+                    <div class="profile-avatar">
+                        <img src="https://ui-avatars.com/api/?background=343724&color=fff&size=35&bold=true&name=User" alt="Profile" id="headerAvatar">
+                    </div>
+                </a>
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="profile.html"><i class="fas fa-user"></i> Профиль</a>
+                    <a href="employers.html"><i class="fas fa-briefcase"></i> Работодателям</a>
+                    <a href="profile.html"><i class="fas fa-cog"></i> Настройки</a>
+                    <hr>
+                    <a href="auth.html" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Выйти</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Скрипт для загрузки аватара в шапку -->
+<script>
+    async function loadHeaderAvatar() {
+        try {
+            if (window.supabaseClient) {
+                const user = await window.supabaseClient.getCurrentUser();
+                if (user) {
+                    const profile = await window.supabaseClient.getProfile(user.id);
+                    if (profile && profile.avatar_url) {
+                        const headerAvatar = document.getElementById('headerAvatar');
+                        if (headerAvatar) {
+                            headerAvatar.src = profile.avatar_url;
+                        }
+                    }
+                }
+            }
+        } catch (error) {
+            console.error('Ошибка загрузки аватара в шапку:', error);
+        }
+    }
+    
+    // Ждём загрузку Supabase и загружаем аватар
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(loadHeaderAvatar, 500);
+        });
+    } else {
+        setTimeout(loadHeaderAvatar, 500);
+    }
+</script>
+
+    <main>
+        <section class="profile-page">
+            <div class="container">
+                <!-- Баннер и аватар -->
+                <div class="profile-header">
+                    <div class="profile-banner-container">
+                        <div class="profile-banner" id="profileBanner">
+                            <img src="" alt="Banner" id="bannerImg">
+                            <div class="banner-overlay" id="bannerOverlay">
+                                <button class="banner-upload-btn" id="uploadBannerBtn">
+                                    <i class="fas fa-camera"></i> Загрузить баннер
+                                </button>
+                            </div>
+                        </div>
+                        <input type="file" id="bannerInput" accept="image/*" style="display: none;">
+                    </div>
+                    <div class="profile-avatar-large">
+                        <img src="https://ui-avatars.com/api/?background=343724&color=fff&size=120&bold=true&name=User" alt="Avatar" id="profileAvatarImg">
+                        <button class="avatar-upload-btn" id="uploadAvatarBtn">
+                            <i class="fas fa-camera"></i>
+                        </button>
+                        <input type="file" id="avatarInput" accept="image/*" style="display: none;">
+                    </div>
+                </div>
+
+                <!-- Информация о пользователе -->
+                <div class="profile-info">
+                    <h1 class="profile-name" id="profileName">Анна Дизайнерова</h1>
+                    <p class="profile-bio" id="profileBio">UI/UX дизайнер с 5-летним опытом. Создаю удобные и красивые интерфейсы. Работала с Яндекс, Тинькофф, Сбер.</p>
+                    <div class="profile-details">
+                        <span class="profile-location"><i class="fas fa-map-marker-alt"></i> Москва, Россия</span>
+                        <span class="-profile-website"><i class="fas fa-globe"></i> annadesign.ru</span>
+                        <span class="profile-joined"><i class="fas fa-calendar-alt"></i> Присоединилась в марте 2023</span>
+                    </div>
+                    <div class="profile-tools">
+                        <span class="tool-tag">Figma</span>
+                        <span class="tool-tag">Adobe XD</span>
+                        <span class="tool-tag">Sketch</span>
+                        <span class="tool-tag">Protopie</span>
+                    </div>
+                </div>
+
+                <!-- Статистика -->
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <span class="stat-value" id="worksCount">24</span>
+                        <span class="stat-label">работы</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="followersCount">1,247</span>
+                        <span class="stat-label">подписчиков</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="followingCount">342</span>
+                        <span class="stat-label">подписок</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="vacanciesCount">3</span>
+                        <span class="stat-label">вакансий</span>
+                    </div>
+                </div>
+
+                <!-- Вкладки -->
+                <div class="profile-tabs">
+                    <button class="profile-tab active" data-tab="works">📂 Работы</button>
+                    <button class="profile-tab" data-tab="vacancies">💼 Вакансии</button>
+                    <button class="profile-tab" data-tab="followers">👥 Подписчики</button>
+                    <button class="profile-tab" data-tab="following">🔗 Подписки</button>
+                </div>
+
+                <!-- Контент вкладок -->
+                <div id="works-tab" class="profile-tab-content active">
+                    <div class="works-grid" id="profileWorksGrid">
+                        <!-- Работы пользователя будут загружены через JS -->
+                    </div>
+                </div>
+
+                <div id="vacancies-tab" class="profile-tab-content">
+                    <div class="vacancies-list" id="profileVacanciesList">
+                        <!-- Вакансии пользователя будут загружены через JS -->
+                    </div>
+                </div>
+
+                <div id="followers-tab" class="profile-tab-content">
+                    <div class="followers-grid" id="followersGrid">
+                        <!-- Список подписчиков -->
+                    </div>
+                </div>
+
+                <div id="following-tab" class="profile-tab-content">
+                    <div class="followers-grid" id="followingGrid">
+                        <!-- Список подписок -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Модальное окно редактирования профиля -->
+    <div id="editProfileModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2>Редактировать профиль</h2>
+            <form id="editProfileForm">
+                <div class="form-group">
+                    <label>Имя</label>
+                    <input type="text" id="editName" placeholder="Ваше имя">
+                </div>
+                <div class="form-group">
+                    <label>О себе</label>
+                    <textarea id="editBio" rows="4" placeholder="Расскажите о себе"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Локация</label>
+                    <input type="text" id="editLocation" placeholder="Город, страна">
+                </div>
+                <div class="form-group">
+                    <label>Веб-сайт</label>
+                    <input type="url" id="editWebsite" placeholder="https://...">
+                </div>
+                <div class="form-group">
+                    <label>Инструменты (через запятую)</label>
+                    <input type="text" id="editTools" placeholder="Figma, Photoshop, Blender">
+                </div>
+                <button type="submit" class="btn-publish">Сохранить изменения</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-client.js"></script>
+    <script src="profile.js"></script>
+</body>
+</html>

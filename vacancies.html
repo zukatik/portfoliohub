@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>PortfolioHub — Вакансии для дизайнеров</title>
+    <link rel="icon" type="image/png" href="icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+ <!-- ШАПКА -->
+<header class="header">
+    <div class="header-container">
+        <!-- Логотип -->
+        <div class="logo">
+            <a href="index.html">
+                <img src="logo.svg" alt="PortfolioHub" class="logo-img" onerror="this.src='https://placehold.co/150x51/8A8861/FFFDF6?text=PortfolioHub'">
+            </a>
+        </div>
+
+        <!-- Навигация по центру -->
+        <nav class="nav-links">
+            <a href="index.html" class="nav-btn" data-page="works">Работы</a>
+            <a href="vacancies.html" class="nav-btn" data-page="vacancies">Вакансии</a>
+            <a href="hire.html" class="nav-btn" data-page="hire">Нанять</a>
+        </nav>
+
+        <!-- Правая часть -->
+        <div class="header-actions">
+            <a href="add-work.html" class="add-work-btn">+ Добавить работу</a>
+            
+            <div class="user-menu" id="userMenu">
+                <a href="profile.html" class="profile-avatar-link">
+                    <div class="profile-avatar">
+                        <img src="https://ui-avatars.com/api/?background=343724&color=fff&size=35&bold=true&name=User" alt="Profile" id="headerAvatar">
+                    </div>
+                </a>
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="profile.html"><i class="fas fa-user"></i> Профиль</a>
+                    <a href="employers.html"><i class="fas fa-briefcase"></i> Работодателям</a>
+                    <a href="profile.html"><i class="fas fa-cog"></i> Настройки</a>
+                    <hr>
+                    <a href="auth.html" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Выйти</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Скрипт для загрузки аватара в шапку -->
+<script>
+    async function loadHeaderAvatar() {
+        try {
+            if (window.supabaseClient) {
+                const user = await window.supabaseClient.getCurrentUser();
+                if (user) {
+                    const profile = await window.supabaseClient.getProfile(user.id);
+                    if (profile && profile.avatar_url) {
+                        const headerAvatar = document.getElementById('headerAvatar');
+                        if (headerAvatar) {
+                            headerAvatar.src = profile.avatar_url;
+                        }
+                    }
+                }
+            }
+        } catch (error) {
+            console.error('Ошибка загрузки аватара в шапку:', error);
+        }
+    }
+    
+    // Ждём загрузку Supabase и загружаем аватар
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(loadHeaderAvatar, 500);
+        });
+    } else {
+        setTimeout(loadHeaderAvatar, 500);
+    }
+</script>
+
+    <main>
+        <section class="vacancies-page">
+            <div class="container">
+                <!-- Поисковая строка (как в ленте) -->
+                <div class="search-bar">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" placeholder="Поиск вакансий, компаний, навыков...">
+                </div>
+
+                <!-- Фильтры и сортировка -->
+                <div class="filters-row">
+                    <div class="filter-tabs">
+                        <button class="filter-btn active" data-filter="all">Всё</button>
+                        <button class="filter-btn" data-filter="ui-ux">UX/UI Design</button>
+                        <button class="filter-btn" data-filter="3d">3D Моделирование</button>
+                        <button class="filter-btn" data-filter="graphic">Графический дизайн</button>
+                        <button class="filter-btn" data-filter="motion">Motion Design</button>
+                        <button class="filter-btn" data-filter="ai">AI</button>
+                    </div>
+                    <div class="sort-dropdown">
+                        <select id="sort-select">
+                            <option value="recommended">Рекомендуемые</option>
+                            <option value="latest">Сначала новые</option>
+                            <option value="salary">По зарплате</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Разделитель -->
+                <hr class="divider">
+
+                <!-- Список вакансий -->
+                <div class="vacancies-list" id="vacanciesList">
+                    <!-- Вакансии будут добавлены через JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-client.js"></script>
+    <script src="vacancies.js"></script>
+</body>
+</html>
